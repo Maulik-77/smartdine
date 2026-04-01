@@ -1,0 +1,493 @@
+{% extends 'bookings/base.html' %}
+
+{% block title %}Smartdine - Fine Dining & Table Booking{% endblock %}
+<style>
+    .table-card {
+        transition: all 0.3s ease;
+    }
+
+    .table-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .table-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        max-height: 200px !important;
+        overflow-y: scroll !important;
+    }
+
+    .description-text {
+        font-size: 14px;
+        line-height: 1.5;
+
+        height: 4.5em;
+        /* 3 lines (1.5 × 3) */
+        overflow: hidden;
+
+        position: relative;
+    }
+
+    /* Add manual ellipsis effect */
+    .description-text::after {
+        content: "...";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+
+        padding-left: 20px;
+        background: white;
+        /* match your card bg */
+    }
+
+    /* Smooth scrollbar */
+    .description-text::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .description-text::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 10px;
+    }
+
+    /* Push button to bottom */
+    .card-body-bottom {
+        margin-top: auto;
+    }
+</style>
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero"
+    style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); min-height: 90vh; display: flex; align-items: center; position: relative; overflow: hidden;">
+    <div class="container text-center text-white position-relative">
+        <p class="mb-3"
+            style="color: var(--primary); font-size: 1.1rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 600;">
+            Welcome to</p>
+        <h1
+            style="font-size: clamp(3rem, 8vw, 6rem); font-family: 'Playfair Display', serif; font-weight: 700; line-height: 1.1; margin-bottom: 20px;">
+            The Smartdine<br><span style="color: var(--primary);">Restaurant Booking</span>
+        </h1>
+        <p style="font-size: 1.3rem; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 40px;">
+            An unforgettable dining experience awaits. Reserve your table and indulge in culinary excellence.
+        </p>
+        <div class="d-flex gap-4 justify-content-center flex-wrap mt-4">
+
+            {% if user.is_authenticated %}
+            <a href="{% url 'book_table' %}" class="btn btn-gold btn-lg px-5 py-3 fw-semibold shadow-sm rounded-pill">
+                <i class="fas fa-calendar-check me-2"></i>
+                Book a Table
+            </a>
+            {% else %}
+            <a href="{% url 'login' %}?next={% url 'book_table' %}"
+                class="btn btn-gold btn-lg px-5 py-3 fw-semibold shadow-sm rounded-pill">
+                <i class="fas fa-calendar-check me-2"></i>
+                Login to Book
+            </a>
+            {% endif %}
+
+           <!--  <a href="{% url 'menu' %}" class="btn btn-outline-light btn-lg px-5 py-3 fw-semibold rounded-pill">
+                <i class="fas fa-utensils me-2"></i>
+                Explore Menu
+            </a>-->
+
+        </div>
+
+        <!-- Stats -->
+        <div class="row mt-5 pt-4 justify-content-center text-center g-4">
+
+            <!-- Happy Guests -->
+            <div class="col-md-3 col-6">
+                <div class="stat-card p-4">
+                    <i class="fas fa-smile-beam stat-icon"></i>
+                    <h3 class="stat-number">500+</h3>
+                    <p class="stat-label">Happy Guests</p>
+                </div>
+            </div>
+
+            <!-- Unique Tables -->
+            <div class="col-md-3 col-6">
+                <div class="stat-card p-4">
+                    <i class="fas fa-chair stat-icon"></i>
+                    <h3 class="stat-number">9+</h3>
+                    <p class="stat-label">Unique Tables</p>
+                </div>
+            </div>
+
+            <!-- Rating -->
+            <div class="col-md-3 col-6">
+                <div class="stat-card p-4">
+                    <i class="fas fa-star stat-icon"></i>
+                    <h3 class="stat-number">
+                        {% if avg_rating %}{{ avg_rating|floatformat:1 }}{% else %}5.0{% endif %}
+                    </h3>
+                    <p class="stat-label">Average Rating</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Quick Booking Form -->
+<section style="background: var(--primary); padding: 0;">
+    <div class="container">
+        <div class="card" style="border-radius: 0; background: white; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+            <div class="card-body p-4">
+                <form action="{% url 'home' %}" method="get" class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold"><i class="fas fa-calendar me-1"
+                                style="color: var(--primary);"></i>Date</label>
+                        <input type="date" name="date" class="form-control" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold"><i class="fas fa-clock me-1"
+                                style="color: var(--primary);"></i>Time</label>
+                        <input type="time" name="time" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold"><i class="fas fa-users me-1"
+                                style="color: var(--primary);"></i>Guests</label>
+                        <input type="number" name="guests" class="form-control" min="1" max="20" placeholder="2">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-map-marker-alt me-1" style="color: var(--primary);"></i>City
+                        </label>
+
+                        <select name="city" class="form-control">
+                            <option value="">Select City</option>
+
+                            {% for city in cities %}
+                            <option value="{{ city }}">{{ city }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-gold w-100 py-2">
+                            <i class="fas fa-search me-1"></i>Find Table
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 mt-4">
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            {% if search_active %}
+            <p style="color: var(--primary); text-transform: uppercase; letter-spacing: 3px; font-weight: 600;">
+                Search Results
+            </p>
+            <h2 style="font-size: 2.5rem;">
+                Available Tables
+            </h2>
+
+            <p class="text-muted mt-2">
+                {{ selected_date }}
+                {% if selected_time %} at {{ selected_time }}{% endif %}
+                {% if selected_guests %} • {{ selected_guests }} Guests{% endif %}
+            </p>
+
+            <a href="{% url 'home' %}" class="btn btn-sm btn-outline-secondary mt-2">
+                Clear Search
+            </a>
+
+            {% else %}
+            <p style="color: var(--primary); text-transform: uppercase; letter-spacing: 3px; font-weight: 600;">
+                Our Spaces
+            </p>
+            <h2 style="font-size: 2.5rem;">
+                Discover Our Tables
+            </h2>
+            {% endif %}
+            <div class="divider"></div>
+        </div>
+
+        <!-- TABLE CARDS -->
+        <div class="row g-4">
+            {% for table in tables %}
+            <div class="col-md-4">
+                <div class="card table-card shadow-sm">
+
+                    <!-- Carousel -->
+                    <div id="carousel{{ table.id }}" class="carousel slide" data-bs-ride="carousel"
+                        style="height:200px; overflow:hidden;">
+
+                        <div class="carousel-inner">
+
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carousel{{ table.id }}"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+
+                            <button class="carousel-control-next" type="button" data-bs-target="#carousel{{ table.id }}"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+
+                            {% for img in table.gallery.all %}
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                <img src="{{ img.image.url }}" class="d-block w-100"
+                                    style="height:200px; object-fit:cover;">
+                            </div>
+                            {% empty %}
+                            <div class="carousel-item active">
+                                <div style="height:200px;
+                    background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+                    display:flex;align-items:center;justify-content:center;
+                    color:white;font-size:3rem;">
+                                    🍽️
+                                </div>
+                            </div>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="card-body">
+
+                        <!-- Title -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6 class="card-title mb-1">{{ table.restaurant }}</h6>
+                            
+                            <!-- Location -->
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-map-marker-alt me-1" style="color: var(--primary);"></i>
+                                {{ table.restaurant.city }}
+                            </p>
+                        </div>
+
+                        <p class="card-text text-muted" style="
+        font-size:14px;
+        line-height:1.5;
+        max-height:4.5em;              /* 3 lines */
+        overflow:hidden;
+        position:relative;
+        margin-bottom:0;
+   ">
+                            {{ table.description|default:"Elegant setting perfect for your dining experience." }}
+
+                            <!-- Ellipsis overlay -->
+                            <span style="
+        position:absolute;
+        bottom:0;
+        right:0;
+        background:#fff;
+        padding-left:10px;
+    ">...</span>
+                        </p>
+
+                        <!-- Bottom Info -->
+                        <div class="card-body-bottom">
+
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span>
+                                    <i class="fas fa-users me-1" style="color: var(--primary);"></i>
+                                    Up to {{ table.capacity }} guests
+                                </span>
+
+                                {% if table.price_per_hour > 0 %}
+                                <span class="fw-bold" style="color: var(--primary);">
+                                    ₹{{ table.price_per_hour }}/hr
+                                </span>
+                                {% endif %}
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Button -->
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'book_table_specific' table.pk %}?date={{ selected_date|default:'' }}&time={{ selected_time|default:'' }}&guests={{ selected_guests|default:'' }}"
+                        class="btn btn-gold w-100">
+                        <i class="fas fa-calendar-check me-1"></i>
+                        Book This Table
+                    </a>
+                    {% else %}
+                    <a href="{% url 'login' %}?next={% url 'book_table_specific' table.pk %}"
+                        class="btn btn-gold w-100">
+                        Login to Book
+                    </a>
+                    {% endif %}
+
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                {% if search_active %}
+                <h4 class="text-danger">No tables available for selected date & time.</h4>
+                <p class="text-muted">Try a different time or reduce guest count.</p>
+                {% else %}
+                <h4 class="text-muted">No tables available yet.</h4>
+                <p>Please check back later or contact us for reservations.</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section style="background: var(--dark); color: white; padding: 80px 0;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p style="color: var(--primary); text-transform: uppercase; letter-spacing: 3px;">Why Choose Us</p>
+            <h2 style="font-size: 2.5rem;">The Grand Experience</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div
+                    style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 40px 20px; border: 1px solid rgba(200,169,110,0.2);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">👨‍🍳</div>
+                    <h5 style="color: var(--primary); margin-bottom: 10px;">Expert Chefs</h5>
+                    <p style="color: rgba(255,255,255,0.6);">Award-winning culinary team crafting extraordinary dishes
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div
+                    style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 40px 20px; border: 1px solid rgba(200,169,110,0.2);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🥂</div>
+                    <h5 style="color: var(--primary); margin-bottom: 10px;">Premium Selection</h5>
+                    <p style="color: rgba(255,255,255,0.6);">Curated wine list and craft cocktails to complement your
+                        meal</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div
+                    style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 40px 20px; border: 1px solid rgba(200,169,110,0.2);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">✨</div>
+                    <h5 style="color: var(--primary); margin-bottom: 10px;">Private Events</h5>
+                    <p style="color: rgba(255,255,255,0.6);">Exclusive private dining rooms for special occasions</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div
+                    style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 40px 20px; border: 1px solid rgba(200,169,110,0.2);">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🌟</div>
+                    <h5 style="color: var(--primary); margin-bottom: 10px;">5-Star Service</h5>
+                    <p style="color: rgba(255,255,255,0.6);">Attentive staff dedicated to making your visit perfect</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+{% if reviews %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p style="color: var(--primary); text-transform: uppercase; letter-spacing: 3px;">Testimonials</p>
+            <h2 style="font-size: 2.5rem;">What Our Guests Say</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="row g-4">
+            {% for review in reviews %}
+            <div class="col-md-4">
+                <div class="card h-100 p-4">
+                    <div class="stars mb-3">
+                        {% for i in "12345" %}
+                        {% if forloop.counter <= review.rating %}⭐{% endif %} {% endfor %} </div>
+                            <p class="text-muted fst-italic">"{{ review.comment|truncatewords:30 }}"</p>
+                            <div class="mt-3 d-flex align-items-center">
+                                <div
+                                    style="width: 45px; height: 45px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark); font-weight: 700; font-size: 1.2rem; margin-right: 12px;">
+                                    {{ review.user.first_name.0|upper|default:review.user.username.0|upper }}
+                                </div>
+                                <div>
+                                    <strong>{{ review.user.get_full_name|default:review.user.username }}</strong>
+                                    <div class="text-muted small">{{ review.created_at|date:"M Y" }}</div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); padding: 80px 0;">
+    <div class="container text-center" style="color: var(--dark);">
+        <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Ready for an Unforgettable Dining Experience?</h2>
+        <p style="font-size: 1.2rem; opacity: 0.8; margin-bottom: 30px;">Reserve your table now and let us create a
+            memorable evening for you.</p>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'book_table' %}" class="btn btn-dark btn-lg px-5 py-3"
+            style="border-radius: 30px; font-weight: 700; font-size: 1.1rem;">
+            <i class="fas fa-calendar-check me-2"></i>Book Your Table Now
+        </a>
+        {% else %}
+        <a href="{% url 'login' %}?next={% url 'book_table' %}" class="btn btn-dark btn-lg px-5 py-3"
+            style="border-radius: 30px; font-weight: 700; font-size: 1.1rem;">
+            <i class="fas fa-calendar-check me-2"></i>Login Book Your Table Now
+        </a>
+        {% endif %}
+
+
+
+    </div>
+</section>
+
+{% endblock %}
+
+
+<script>
+    async function loadCities() {
+        const response = await fetch("/api/cities/");
+        const cities = await response.json();
+
+        const datalist = document.getElementById("city-list");
+        datalist.innerHTML = "";
+
+        cities.forEach(city => {
+            const option = document.createElement("option");
+            option.value = city;
+            datalist.appendChild(option);
+        });
+    }
+
+    // Load on page load
+    loadCities();
+</script>
+
+<script>
+    document.querySelectorAll('.show-more-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const text = this.previousElementSibling;
+
+            text.classList.toggle('expanded');
+
+            if (text.classList.contains('expanded')) {
+                this.innerText = 'Show less';
+            } else {
+                this.innerText = 'Show more';
+            }
+        });
+    });
+
+    document.querySelectorAll('.description-text').forEach(el => {
+        if (el.scrollHeight <= el.clientHeight) {
+            el.nextElementSibling.style.display = 'none';
+        }
+    });
+</script>

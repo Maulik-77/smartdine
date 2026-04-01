@@ -1,0 +1,61 @@
+{% extends 'bookings/base.html' %}
+{% block title %}Leave a Review - Smartdine {% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>Leave a Review</h1>
+        <p>Share your dining experience with us</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card mb-4 p-4" style="border-left:5px solid var(--primary);">
+                <h6 class="text-muted mb-2">Reviewing Your Visit</h6>
+                <p class="mb-1"><strong>Table:</strong> {{ booking.table }}</p>
+                <p class="mb-1"><strong>Date:</strong> {{ booking.date|date:"l, F d, Y" }}</p>
+                <p class="mb-0"><strong>Ref:</strong> {{ booking.booking_reference }}</p>
+            </div>
+
+            <div class="card p-5">
+                <div class="text-center mb-4">
+                    <div style="font-size:3rem;">⭐</div>
+                    <h4>How was your experience?</h4>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Your Rating *</label>
+                        {{ form.rating }}
+                        {% if form.rating.errors %}
+                        <div class="text-danger small">{% for e in form.rating.errors %}{{ e }}{% endfor %}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Your Review *</label>
+                        {{ form.comment }}
+                        {% if form.comment.errors %}
+                        <div class="text-danger small">{% for e in form.comment.errors %}{{ e }}{% endfor %}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-gold w-100 py-3">
+                        <i class="fas fa-paper-plane me-2"></i>Submit Review
+                    </button>
+                    <a href="{% url 'booking_detail' booking.pk %}" class="btn btn-outline-secondary w-100 mt-2">
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

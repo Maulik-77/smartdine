@@ -1,0 +1,298 @@
+{% extends "admin/login.html" %}
+{% load i18n %}
+
+{% block extrastyle %}
+<!-- {% include "admin/app_list.html" %} -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=DM+Sans:wght@400;600&display=swap"
+  rel="stylesheet">
+
+{% endblock %}
+
+<!-- {% block content_title %}{% endblock %} -->
+
+{% block content %}
+<h1>The <span class="gold">Smartdine</span></h1>
+<p class="login-sub">Restaurant Management Portal</p>
+
+{% if form.errors %}
+<p class="errornote">{% trans "Invalid credentials. Please try again." %}</p>
+{% endif %}
+
+<form action="{{ app_path }}" method="post" id="login-form">
+  {% csrf_token %}
+  <div class="form-row">
+    <label for="{{ form.username.id_for_label }}">{% trans "Username" %}</label>
+    {{ form.username }}
+  </div>
+  <div class="form-row">
+    <label for="{{ form.password.id_for_label }}">{% trans "Password" %}</label>
+    {{ form.password }}
+  </div>
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="submit-row">
+    <input type="submit" value="{% trans 'Sign In' %}">
+  </div>
+</form>
+
+<div class="back-to-site">
+  <a href="/">← Back to restaurant site</a>
+</div>
+
+<script>
+  /* ensure inputs fill width after Django renders them */
+  document.querySelectorAll('#login-form input[type=text],#login-form input[type=password]')
+    .forEach(el => el.style.width = '100%');
+</script>
+{% endblock %}
+
+
+
+
+
+
+
+
+<style>
+  :root {
+    --g: #c9a84c;
+    --gl: #e8c97a;
+    --gd: #9a7428;
+
+    --bg0: #0c0c0e;
+    --bg1: #131316;
+    --bg2: #1a1a1f;
+
+    --b1: rgba(201, 168, 76, .15);
+    --b2: rgba(201, 168, 76, .35);
+
+    --t1: #ede6d2;
+    --t2: #9a9282;
+    --t3: #55524c;
+
+    --red: #e05252;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% 20%, #1b1b1f, #0c0c0e 60%);
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* remove default admin junk */
+
+  #header,
+  .breadcrumbs,
+  #content-related {
+    display: none !important;
+  }
+
+  /* main wrapper */
+
+  #content-main {
+    width: 100%;
+    max-width: 430px;
+    padding: 20px;
+  }
+
+  /* glass card */
+
+  #login-form {
+    max-width: 400px;
+    margin: 0px auto;
+    position: relative;
+    background: rgba(19, 19, 22, .75);
+    backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 45px 25px 25px;
+    border: 1px solid var(--b1);
+    box-shadow:
+      0 20px 80px rgba(0, 0, 0, .7),
+      inset 0 0 0 1px rgba(255, 255, 255, .02);
+  }
+
+  /* animated gold border */
+
+  #login-form:before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 16px;
+    padding: 1px;
+    background: linear-gradient(130deg, var(--g), transparent, var(--gl));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderGlow 6s linear infinite;
+    opacity: .7;
+  }
+
+  @keyframes borderGlow {
+    0% {
+      filter: hue-rotate(0deg)
+    }
+
+    100% {
+      filter: hue-rotate(360deg)
+    }
+  }
+
+  /* icon */
+
+  .login #content-main::before {
+    content: "🍽";
+    display: block;
+    text-align: center;
+    font-size: 46px;
+    margin-bottom: 12px;
+  }
+
+  /* title */
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    text-align: center;
+    color: var(--t1);
+    margin-bottom: 6px;
+  }
+
+  .gold {
+    color: var(--g)
+  }
+
+  .login-sub {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: .5px;
+    color: var(--t3);
+    margin-bottom: 34px;
+  }
+
+  /* floating fields */
+
+  .form-row {
+    position: relative;
+    margin-bottom: 22px;
+  }
+
+  label {
+    position: absolute;
+    top: -8px;
+    left: 10px;
+    font-size: 10px;
+    background: var(--bg1);
+    padding: 2px 6px;
+    color: var(--t3);
+    letter-spacing: .8px;
+    text-transform: uppercase;
+  }
+
+  input {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--b2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--t1);
+    font-size: 13px;
+    transition: .25s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--g);
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, .15);
+  }
+
+  /* button */
+
+  input[type=submit] {
+    margin-top: 6px;
+    background: linear-gradient(135deg, var(--g), var(--gd));
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .5px;
+    color: #1a0f00;
+    cursor: pointer;
+    transition: .25s;
+    text-transform: uppercase;
+  }
+
+  input[type=submit]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(201, 168, 76, .35);
+  }
+
+  /* error */
+
+  .errornote {
+    background: rgba(224, 82, 82, .1);
+    border: 1px solid rgba(224, 82, 82, .3);
+    border-left: 3px solid var(--red);
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #ffb1b1;
+    font-size: 12px;
+    margin-bottom: 18px;
+  }
+
+  /* footer */
+
+  .back-to-site {
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .back-to-site a {
+    font-size: 11px;
+    color: var(--t3);
+    text-decoration: none;
+  }
+
+  .back-to-site a:hover {
+    color: var(--g);
+  }
+
+  /* subtle floating glow background */
+
+  body:before,
+  body:after {
+    content: "";
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: .12;
+    pointer-events: none;
+  }
+
+  body:before {
+    background: #c9a84c;
+    top: -120px;
+    left: -120px;
+  }
+
+  body:after {
+    background: #e8c97a;
+    bottom: -120px;
+    right: -120px;
+  }
+</style>

@@ -1,0 +1,39 @@
+{% extends "bookings/base.html" %}
+{% block branding %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block usertools %} {% endblock %}
+{% block title %}Restaurants{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<h2 class="mb-4 text-center">Choose a Restaurant</h2>
+
+<div class="row">
+
+{% for restaurant in restaurants %}
+
+<div class="col-md-4 mb-4">
+<div class="card h-100 shadow-sm">
+
+<div class="card-body">
+<h5>{{ restaurant.name }}</h5>
+<p class="text-muted">{{ restaurant.city }}</p>
+
+<a href="{% url 'restaurant_detail' restaurant.id %}" class="btn btn-primary">
+View Tables
+</a>
+
+</div>
+
+</div>
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

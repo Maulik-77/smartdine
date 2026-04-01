@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>SmartDine Dashboard</title>
+    <link rel="stylesheet" href="/static/admin/css/dark_mode.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Inter;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            background: #f5f7fb;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: #1e1e2d;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 14px;
+            border-radius: 10px;
+            color: #bfc6d4;
+            text-decoration: none;
+            margin-bottom: 6px;
+        }
+
+        .menu a.active {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .menu a:hover {
+            background: #2b2b40;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .search {
+            background: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            width: 260px;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h4 {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .value {
+            font-size: 28px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">🍽 SmartDine</div>
+
+        <div class="menu">
+            <a class="active">Dashboard</a>
+            <a href="/admin/bookings/booking/">Reservations</a>
+            <a href="/admin/bookings/table/">Tables</a>
+            <a href="/admin/auth/user/">Users</a>
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+
+            <h2>Dashboard</h2>
+
+            <input class="search" placeholder="Search...">
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h4>Total Reservations</h4>
+                <div class="value">{{ total_reservations }}</div>
+            </div>
+
+            <div class="card">
+                <h4>Active Tables</h4>
+                <div class="value">{{ active_tables }}</div>
+            </div>
+
+            <div class="card">
+                <h4>Total Users</h4>
+                <div class="value">{{ users }}</div>
+            </div>
+
+            <div class="card">
+                <h4>Pending Bookings</h4>
+                <div class="value">{{ pending_bookings }}</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

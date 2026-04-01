@@ -1,0 +1,81 @@
+{% extends 'bookings/base.html' %}
+{% block title %}Contact Us - SmartDine{% endblock %}
+
+{% block content %}
+
+<div class="page-header text-center py-5"
+    style="background: linear-gradient(135deg,#1a1a2e,#16213e,#0f3460); color:white;">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you 💬</p>
+</div>
+
+<div class="container py-5">
+
+    <div class="row g-5">
+
+        <!-- CONTACT FORM -->
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm">
+                <h4 class="mb-3">Send a Message</h4>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea name="message" rows="4" class="form-control" required></textarea>
+                    </div>
+
+                    <button class="btn btn-gold w-100">
+                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- CONTACT INFO -->
+        <div class="col-md-6">
+            <div class="p-4">
+
+                <h4>Get in Touch</h4>
+                <p class="text-muted">
+                    Have questions or need help with your booking? Reach out to us anytime.
+                </p>
+
+                <p>
+                    <i class="fas fa-map-marker-alt me-2 text-danger"></i>
+                    123 Fine Dining St
+                </p>
+
+                <p>
+                    <i class="fas fa-envelope me-2 text-primary"></i>
+                    info@smartdine.com
+                </p>
+
+
+                <div class="mt-4">
+                    <h5>Follow Us</h5>
+                    <a href="#" class="me-3 text-dark"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="me-3 text-dark"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="me-3 text-dark"><i class="fab fa-twitter fa-lg"></i></a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

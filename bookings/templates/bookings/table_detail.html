@@ -1,0 +1,76 @@
+{% extends 'bookings/base.html' %}
+{% block title %}Table Details - Smartdine{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="card p-5">
+
+        <!-- Header Image Section -->
+        <div id="carousel{{ table.id }}" class="carousel slide" data-bs-ride="carousel"
+            style="height:520px; overflow:hidden;">
+
+            <div class="carousel-inner">
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carousel{{ table.id }}"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#carousel{{ table.id }}"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+
+                {% for img in table.gallery.all %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <img src="{{ img.image.url }}" class="d-block w-100" style="height:520px; object-fit:cover;">
+                </div>
+                {% empty %}
+                <div class="carousel-item active">
+                    <div style="height:520px; 
+                        background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        color:white;
+                        font-size:3rem;">
+                        🍽️
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <h2>Table {{ table.table_number }}</h2>
+        <p class="text-muted">{{ table.get_table_type_display }}</p>
+
+        <hr>
+
+        <p>{{ table.description }}</p>
+
+        <div class="mt-4">
+            <p><strong>Capacity:</strong> {{ table.capacity }} Guests</p>
+
+            {% if table.price_per_hour > 0 %}
+            <p><strong>Price:</strong> ${{ table.price_per_hour }} per hour</p>
+            {% endif %}
+
+            <p><strong>Status:</strong>
+                {% if table.is_available %}
+                <span class="text-success">Available</span>
+                {% else %}
+                <span class="text-danger">Unavailable</span>
+                {% endif %}
+            </p>
+        </div>
+
+        <a href="{% url 'book_table_specific' table.pk %}" class="btn btn-gold mt-3">
+            Book This Table
+        </a>
+    </div>
+</div>
+
+{% endblock %}

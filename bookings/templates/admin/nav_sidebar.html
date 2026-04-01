@@ -1,0 +1,334 @@
+{% load i18n static %}
+
+
+<style>
+    /* ===============================
+   DESIGN SYSTEM
+================================ */
+
+    :root {
+        --sidebar-bg: #0f111a;
+        --sidebar-grad: linear-gradient(180deg, #1b1e2e, #0f111a);
+        --accent: #ff6b4a;
+        --accent-soft: #ff8a6d;
+        --text: #e6e8f2;
+        --muted: #9aa0c3;
+        --hover: #23263a;
+        --border: rgba(255, 255, 255, .06);
+        --glass: rgba(255, 255, 255, .04);
+        --radius: 14px;
+        --ease: cubic-bezier(.4, .0, .2, 1);
+    }
+
+    /* ===============================
+   SIDEBAR BASE
+================================ */
+
+    #custom-sidebar {
+        width: 250px;
+        position: sticky;
+        top: 0;
+        height: calc(100vh - 0px);
+        max-height: calc(100vh - 0px);
+        background: var(--sidebar-grad);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 26px 18px;
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system;
+        border-right: 1px solid var(--border);
+        box-shadow: 8px 0 40px rgba(0, 0, 0, .45);
+        overflow: hidden;
+    }
+
+    /* subtle gradient glow */
+
+    #custom-sidebar:before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        left: -200px;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle at center,
+                rgba(255, 107, 74, .15),
+                transparent 70%);
+        pointer-events: none;
+    }
+
+    /* ===============================
+   BRAND AREA
+================================ */
+
+    .sidebar-top {
+        margin-bottom: 32px;
+    }
+
+    .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 4px 16px 4px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: .4px;
+    }
+
+    .sub {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 1px;
+    }
+
+    /* ===============================
+   MENU
+================================ */
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 18px;
+    }
+
+    .menu-title {
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 8px 10px;
+        margin-top: 12px;
+    }
+
+    /* ===============================
+   MENU ITEMS
+================================ */
+
+    .menu a {
+        display: flex;
+        align-items: center;
+        padding: 11px 14px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        transition: all .25s var(--ease);
+        position: relative;
+    }
+
+    /* hover effect */
+
+    .menu a:hover {
+        background: var(--hover);
+        color: #fff;
+        transform: translateX(4px);
+    }
+
+    /* active item */
+
+    .menu a.active {
+        background: linear-gradient(90deg, var(--accent-soft), var(--accent-soft));
+        color: white;
+        box-shadow:
+            0 8px 20px rgba(255, 107, 74, .35),
+            inset 0 1px 0 rgba(255, 255, 255, .2);
+    }
+
+    /* active highlight bar */
+
+    .menu a.active:before {
+        content: "";
+        position: absolute;
+        left: -14px;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 60%;
+        width: 4px;
+        background: var(--accent);
+        border-radius: 10px;
+    }
+
+    /* subtle shine */
+
+    .menu a.active:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        background: linear-gradient(120deg,
+                rgba(255, 255, 255, .15),
+                transparent 40%);
+        opacity: .3;
+        pointer-events: none;
+    }
+
+    /* ===============================
+   BOTTOM MENU
+================================ */
+
+    .bottom {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .bottom a {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .bottom a:hover {
+        background: var(--hover);
+        color: #fff;
+    }
+
+    /* Sidebar action buttons */
+    .sidebar-actions { 
+        display: flex;
+        flex-direction: column;
+        gap: 15px; 
+    }
+
+    /* common button style */
+    .sidebar-btn {
+        display: block;
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all .25s ease;
+    }
+
+    /* View Website */
+    .btn-website {
+        background: #f8f9fa;
+        color: #333;
+        border: 1px solid #ddd;
+    }
+
+    .btn-website:hover {
+        background: #ffffff;
+        transform: translateX(3px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Logout button */
+    .btn-logout {
+        background: #fff0f0;
+        cursor: pointer;
+        color: #c0392b;
+        border: 1px solid #f1c0c0;
+        width: 100%;
+    }
+
+    .btn-logout:hover {
+        background: #ffe5e5;
+    }
+
+    /* ===============================
+   SCROLLBAR
+================================ */
+
+    #custom-sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    #custom-sidebar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, .1);
+        border-radius: 20px;
+    }
+
+
+    /* ===============================
+   RESPONSIVE
+================================ */
+
+    @media(max-width:1000px) {
+
+        #custom-sidebar {
+            width: 210px;
+        }
+
+        #container {
+            margin-left: 210px;
+        }
+
+    }
+</style>
+
+<nav class="relative">
+    <div class="" id="custom-sidebar">
+
+        <div class="sidebar-top">
+            <div class="brand">
+                <div class="title">SmartDine</div>
+                <div class="sub">ADMIN PANEL</div>
+            </div>
+        </div>
+
+        <div class="menu">
+
+            <!-- Dashboard visible to all -->
+            <a href="/admin/" class="{% if request.path == '/admin/' %}active{% endif %}">
+                Dashboard
+            </a>
+
+            <!-- Restaurant users + super admin -->
+            <a href="/admin/bookings/booking/"
+                class="{% if '/admin/bookings/booking' in request.path %}active{% endif %}">
+                Reservations
+            </a>
+
+            <a href="/admin/bookings/table/" class="{% if '/admin/bookings/table' in request.path %}active{% endif %}">
+                Tables
+            </a>
+
+            <a href="/admin/bookings/review/"
+                class="{% if '/admin/bookings/review' in request.path %}active{% endif %}">
+                Reviews
+            </a>
+
+            <!-- Super Admin Only -->
+            {% if request.user.is_superuser %}
+
+            <a href="/admin/auth/user/" class="{% if '/admin/auth/user' in request.path %}active{% endif %}">
+                Customers
+            </a>
+
+            <a href="/admin/bookings/restaurant/"
+                class="{% if '/admin/bookings/restaurant' in request.path %}active{% endif %}">
+                Restaurants
+            </a>
+            {% endif %}
+
+        </div>
+
+        <div class="bottom">
+            <div class="sidebar-actions">
+
+                <a href="/" class="sidebar-btn btn-website">
+                    🌐 View Website
+                </a>
+
+                <form method="post" action="{% url 'admin_logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="sidebar-btn btn-logout">
+                        🚪 Logout
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</nav>

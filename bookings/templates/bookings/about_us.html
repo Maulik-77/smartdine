@@ -1,0 +1,67 @@
+{% extends 'bookings/base.html' %}
+{% block title %}About Us - SmartDine{% endblock %}
+
+{% block content %}
+
+<div class="page-header text-center py-5" style="background: linear-gradient(135deg,#1a1a2e,#16213e,#0f3460); color:white;">
+    <h1>About SmartDine</h1>
+    <p>Revolutionizing dining experiences with seamless reservations</p>
+</div>
+
+<div class="container py-5">
+
+    <!-- INTRO -->
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <h2 class="fw-bold">Who We Are</h2>
+            <p class="text-muted">
+                SmartDine is a modern table reservation platform designed to simplify the dining experience. 
+                Whether you're planning a romantic dinner or a group celebration, we help you find and book 
+                the perfect table effortlessly.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1555992336-03a23c7b20ee" 
+                 class="img-fluid rounded shadow">
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm h-100">
+                <i class="fas fa-clock fa-2x mb-3 text-warning"></i>
+                <h5>Real-Time Booking</h5>
+                <p class="text-muted">Instant table availability and booking confirmation.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm h-100">
+                <i class="fas fa-map-marker-alt fa-2x mb-3 text-danger"></i>
+                <h5>City-Based Search</h5>
+                <p class="text-muted">Find restaurants easily based on your location.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm h-100">
+                <i class="fas fa-credit-card fa-2x mb-3 text-success"></i>
+                <h5>Secure Payments</h5>
+                <p class="text-muted">Integrated Razorpay for safe and fast payments.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MISSION -->
+    <div class="text-center mt-5">
+        <h2 class="fw-bold">Our Mission</h2>
+        <p class="text-muted">
+            To make dining reservations effortless, fast, and enjoyable by combining technology 
+            with real-world hospitality.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

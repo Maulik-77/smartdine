@@ -1,0 +1,88 @@
+{% extends 'bookings/base.html' %}
+{% block title %}Contact Us - Smartdine{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-5">
+            <h3 class="mb-4">Get In Touch</h3>
+            <div class="divider divider-left mb-4"></div>
+            <div class="d-flex mb-4">
+                <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark); margin-right: 15px; flex-shrink: 0;">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h6>Location</h6>
+                    <p class="text-muted mb-0">123 Fine Dining Street<br>Gourmet City, GC 10001</p>
+                </div>
+            </div>
+            <div class="d-flex mb-4">
+                <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark); margin-right: 15px; flex-shrink: 0;">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div>
+                    <h6>Phone</h6>
+                    <p class="text-muted mb-0">+1 (555) 123-4567<br>+1 (555) 765-4321</p>
+                </div>
+            </div>
+            <div class="d-flex mb-4">
+                <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark); margin-right: 15px; flex-shrink: 0;">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <h6>Email</h6>
+                    <p class="text-muted mb-0">info@Smartdine.com<br>reservations@Smartdine.com</p>
+                </div>
+            </div>
+            <div class="d-flex mb-4">
+                <div style="width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dark); margin-right: 15px; flex-shrink: 0;">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <h6>Opening Hours</h6>
+                    <p class="text-muted mb-0">Mon–Fri: 12pm – 10pm<br>Sat: 10am – 11pm<br>Sun: 10am – 9pm</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card p-5">
+                <h4 class="mb-4">Send Us a Message</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Your Name</label>
+                            <input type="text" class="form-control" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Email Address</label>
+                            <input type="email" class="form-control" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Subject</label>
+                            <input type="text" class="form-control" name="subject" placeholder="Table reservation inquiry">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Message</label>
+                            <textarea class="form-control" name="message" rows="5" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-gold w-100 py-3">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

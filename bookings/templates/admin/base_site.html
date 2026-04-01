@@ -1,0 +1,133 @@
+{% extends "admin/base_site.html" %}
+{% block branding %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block usertools %} {% endblock %}
+
+<style>
+  /* SIDEBAR */
+  #header {
+    padding: 0px !important;
+    margin: 0px !important;
+  }
+
+  #header,
+  .breadcrumbs,
+  #content-related {
+    display: none !important;
+  }
+
+  .breadcrumbs,
+  div.breadcrumbs {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .breadcrumbs {
+    display: none !important;
+  }
+
+
+
+  .brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .title {
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .sub {
+    font-size: 11px;
+    opacity: .6;
+  }
+
+  .menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .menu li {
+    margin-bottom: 6px;
+  }
+
+  .menu a {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+  }
+
+  .menu a:hover {
+    background: #1f2937;
+    color: white;
+  }
+
+  .menu-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    opacity: .5;
+    margin: 20px 0 10px;
+  }
+
+  .bottom {
+    position: absolute;
+    bottom: 20px;
+    width: 220px;
+  }
+</style>
+
+
+{% block content %}
+
+<div class="admin-welcome">
+  <h1>Dashboard</h1>
+  <p>Welcome back! Here's what's happening today.</p>
+</div>
+
+<div class="stat-grid">
+
+  <div class="stat-card">
+    <div class="stat-icon">📅</div>
+    <div class="stat-value" id="s-pending">0</div>
+    <div class="stat-label">Pending Bookings</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">✔</div>
+    <div class="stat-value" id="s-today">0</div>
+    <div class="stat-label">Confirmed Today</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">🪑</div>
+    <div class="stat-value" id="s-tables">0</div>
+    <div class="stat-label">Active Tables</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">👥</div>
+    <div class="stat-value" id="s-users">0</div>
+    <div class="stat-label">Users</div>
+  </div>
+
+</div>
+<script>
+  document.documentElement.dataset.theme = "dark"
+</script>
+{{ block.super }}
+
+{% endblock %}

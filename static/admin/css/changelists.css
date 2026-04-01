@@ -1,0 +1,262 @@
+/* CHANGELISTS */
+/* ==============================
+SMARTDINE ADMIN – LIGHT MODE
+============================== */
+
+:root {
+    --primary: #1f2937;
+    --body-bg: #ffffff;
+    --body-fg: #1f2937;
+    --body-quiet-color: #6b7280;
+    --border-color: #e5e7eb;
+    --hairline-color: #e5e7eb;
+    --darkened-bg: #f9fafb;
+    --selected-row: #fef9f2;
+    --link-hover-color: #C8A96E;
+    --link-selected-fg: #C8A96E;
+}
+
+
+/* CHANGELIST LAYOUT */
+
+#changelist {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+#changelist table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+#changelist table th,
+#changelist table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#changelist table thead {
+    background: #1f2333;
+}
+
+#changelist table thead th {
+    font-weight: 600;
+    font-size: .85rem;
+    color: #ffffff;
+    background: #374151 !important;
+}
+
+
+/* RESULT CONTAINER */
+
+#changelist-form .results {
+    overflow-x: auto;
+    width: 100%;
+    background:  #1f2333;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+
+/* PAGINATOR */
+
+#changelist .paginator {
+    color: var(--body-quiet-color);
+    border-bottom: 1px solid var(--hairline-color);
+    background: white;
+    padding: 10px;
+}
+
+
+/* =========================
+SMARTDINE ADMIN TOOLBAR
+========================= */
+
+#toolbar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px 16px;
+    margin-bottom: 20px;
+
+    background: white;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .05);
+    transition: .25s;
+}
+
+#toolbar:hover {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .08);
+}
+
+#toolbar form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* SEARCH FIELD */
+
+#toolbar #searchbar {
+    height: 36px;
+    min-width: 500px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: .85rem;
+    flex: 1;
+    background: white;
+}
+
+#toolbar #searchbar:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(200, 169, 110, .2);
+}
+
+/* SEARCH BUTTON */
+
+#toolbar form input[type="submit"] {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--primary);
+    padding: 0 14px; 
+    cursor: pointer;
+    transition: .2s;
+}
+
+#toolbar form input[type="submit"]:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+}
+
+
+/* ======================
+FILTER PANEL
+====================== */
+
+#changelist-filter {
+    flex: 0 0 240px;
+    background: #fafafa;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px;
+    margin-left: 0px;
+}
+
+#changelist-filter h2 {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 10px;
+    color: #cfcfcf;
+}
+
+#changelist-filter ul {
+    padding: 0;
+    margin: 10px 0;
+}
+
+#changelist-filter li {
+    list-style: none;
+    margin-bottom: 6px;
+}
+
+#changelist-filter a {
+    display: block;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: #374151;
+    text-decoration: none;
+    font-size: .85rem;
+}
+
+#changelist-filter a:hover {
+    background: #f3f4f6;
+}
+
+#changelist-filter li.selected a {
+    background: var(--primary);
+    color: white;
+}
+
+
+/* ======================
+ACTIONS BAR
+====================== */
+
+#changelist .actions {
+    padding: 10px;
+    background: white;
+    border-top: 1px solid var(--border-color);
+    color: var(--body-quiet-color);
+}
+
+#changelist .actions select {
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    font-size: .85rem;
+    padding-left: 6px;
+}
+
+#changelist .actions .button {
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: white;
+    cursor: pointer;
+    padding: 5px 10px;
+    font-size: .8rem;
+}
+
+#changelist .actions .button:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+}
+
+
+/* ======================
+ROW SELECTION
+====================== */
+
+#changelist tbody tr:hover {
+    background: #f9fafb;
+}
+
+#changelist tbody tr.selected {
+    background: var(--selected-row);
+}
+
+
+/* ======================
+RESPONSIVE
+====================== */
+
+@media(max-width:700px) {
+
+    #toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #changelist {
+        flex-direction: column;
+    }
+
+    #changelist-filter {
+        margin-left: 0;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+}

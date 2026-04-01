@@ -1,0 +1,621 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{% block title %}Smartdine{% endblock %}</title>
+  <!--- <link rel="stylesheet" href="/static/admin/css/dark_mode.css"> -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5" />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #c8a96e;
+      --primary-dark: #a08040;
+      --dark: #1a1a2e;
+      --dark-2: #16213e;
+      --text-light: #f8f0e3;
+    }
+
+    ::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Lato", sans-serif;
+      background: #fafafa;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: "Playfair Display", serif;
+    }
+
+    /* Navbar */
+
+    .navbar {
+      background: var(--dark) !important;
+      padding: 15px 0;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Profile dropdown styling */
+
+    .profile-toggle {
+      font-weight: 500;
+      color: #333;
+      transition: all 0.3s ease;
+    }
+
+    .profile-toggle:hover {
+      color: #c8a96e;
+      /* gold color for SmartDine */
+    }
+
+    /* Dropdown box */
+    .profile-menu {
+      border-radius: 12px;
+      border: none;
+      padding: 10px 0;
+      min-width: 200px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      animation: dropdownFade 0.25s ease;
+    }
+
+    /* Dropdown items */
+    .profile-menu .dropdown-item {
+      padding: 10px 18px;
+      font-size: 14px;
+      transition: all 0.25s ease;
+    }
+
+    /* Hover effect */
+    .profile-menu .dropdown-item:hover {
+      background: #f8f9fa;
+      color: #c8a96e;
+    }
+
+    /* Logout item special styling */
+    .logout-item {
+      color: #dc3545;
+      font-weight: 500;
+    }
+
+    .logout-item:hover {
+      background: #fff5f5;
+    }
+
+    /* Divider */
+    .dropdown-divider {
+      margin: 6px 0;
+    }
+
+    /* Animation */
+    @keyframes dropdownFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .navbar-brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.8rem;
+      color: var(--primary) !important;
+      font-weight: 700;
+    }
+
+    .navbar-brand span {
+      color: white;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.85) !important;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+      padding: 8px 16px !important;
+    }
+
+    .nav-link:hover {
+      color: var(--primary) !important;
+    }
+
+    .btn-book {
+      background: var(--primary);
+      color: var(--dark) !important;
+      border-radius: 25px;
+      font-weight: 700;
+      padding: 8px 24px !important;
+    }
+
+    .btn-book:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Header */
+
+    .page-header {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+      color: white;
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      color: var(--primary);
+    }
+
+    /* Cards */
+
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Buttons */
+
+    .btn-gold {
+      background: linear-gradient(135deg,
+          var(--primary),
+          var(--primary-dark));
+      color: var(--dark);
+      border: none;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 12px 30px;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(200, 169, 110, 0.4);
+    }
+
+    .btn-outline-gold {
+      color: #c8a96e;
+      /* Gold text */
+      border: 2px solid #c8a96e;
+      /* Gold border */
+      background-color: transparent;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background-color: #c8a96e;
+      /* Gold background on hover */
+      color: #fff;
+      /* White text */
+      border-color: #c8a96e;
+    }
+
+    /* Form */
+
+    .form-control,
+    .form-select {
+      border-radius: 10px;
+      border: 2px solid #e0e0e0;
+      padding: 12px 15px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.25rem rgba(200, 169, 110, 0.2);
+    }
+
+    /* Messages */
+
+    .messages-container {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 9999;
+      max-width: 380px;
+    }
+
+    /* Footer */
+    .footer-section {
+      background: #0f172a;
+      color: #fff;
+      padding: 70px 0 20px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-logo {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .footer-title {
+      font-size: 18px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .footer-title::after {
+      content: "";
+      width: 40px;
+      height: 2px;
+      background: #f97316;
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+    }
+
+    .footer-desc {
+      font-size: 14px;
+      color: #cbd5f5;
+      line-height: 1.6;
+    }
+
+    .footer-contact {
+      font-size: 14px;
+      color: #cbd5f5;
+      line-height: 1.8;
+    }
+
+    /* Links */
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #cbd5f5;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #f97316;
+      padding-left: 5px;
+    }
+
+    /* Social Icons */
+    .social-icons {
+      margin-top: 15px;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: #1e293b;
+      color: #fff;
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      background: #f97316;
+      transform: translateY(-3px);
+    }
+
+    /* Newsletter */
+    .newsletter-form {
+      display: flex;
+      margin-top: 10px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      border-radius: 5px 0 0 5px;
+    }
+
+    .newsletter-form button {
+      background: #f97316;
+      border: none;
+      padding: 10px 15px;
+      color: white;
+      border-radius: 0 5px 5px 0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .newsletter-form button:hover {
+      background: #ea580c;
+    }
+
+    /* Divider */
+    .footer-divider {
+      border-color: rgba(255, 255, 255, 0.1);
+      margin: 40px 0 20px;
+    }
+
+    /* Bottom */
+    .footer-bottom {
+      text-align: center;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .footer-section {
+        text-align: center;
+      }
+
+      .footer-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-form input,
+      .newsletter-form button {
+        border-radius: 5px;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+  <!-- Navbar -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'home' %}">
+        🍽️ Smart <span>Dine</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}">
+              <i class="fas fa-home me-1"></i>Home
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'tables' %}">
+              <i class="fas fa-chair me-1"></i>Tables
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'about' %}">
+              <i class="fas fa-info-circle me-1"></i>About
+            </a>
+          </li>
+
+          <!-- ✅ NEW CONTACT -->
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'contact' %}">
+              <i class="fas fa-envelope me-1"></i>Contact
+            </a>
+          </li>
+
+          <!-- <li class="nav-item">
+                        <a class="nav-link" href="{% url 'menu' %}">
+                            <i class="fas fa-utensils me-1"></i>Menu
+                        </a>
+                    </li> -->
+        </ul>
+
+        <ul class="navbar-nav ms-auto align-items-center">
+          {% if user.is_authenticated %}
+
+          <!-- PROFILE DROPDOWN (Logged In) -->
+          <li class="nav-item dropdown profile-dropdown">
+            <a class="nav-link dropdown-toggle profile-toggle" href="{% url 'dashboard' %}" data-bs-toggle="dropdown">
+              <i class="fas fa-user-circle me-1"></i>
+              {{ user.first_name|default:user.username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end profile-menu">
+              {% if request.user.is_superuser %}
+              <li>
+                <a class="dropdown-item" href="/admin/">
+                  <i class="fas fa-user-shield me-2"></i>Admin Panel
+                </a>
+              </li>
+              {% else %}
+              <li>
+                <a class="dropdown-item" href="{% url 'profile' %}">
+                  <i class="fas fa-user me-2"></i>Profile
+                </a>
+              </li>
+
+              <li>
+                <a class="dropdown-item" href="{% url 'dashboard' %}">
+                  <i class="fas fa-cog me-2"></i>Dashboard
+                </a>
+              </li>
+              {% endif %}
+
+              <li>
+                <hr class="dropdown-divider" />
+              </li>
+
+              <li>
+                <a class="dropdown-item logout-item" href="{% url 'user_logout' %}">
+                  <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          {% else %}
+
+          <!-- LOGIN / REGISTER (Not Logged In) -->
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login' %}">Login</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link btn-book ms-2" href="{% url 'register' %}">
+              Register
+            </a>
+          </li>
+
+          {% endif %}
+
+          <!--<li class="nav-item ms-2">
+                        <a class="btn btn-gold btn-sm" href="{% url 'book_table' %}">
+                            <i class="fas fa-calendar-check me-1"></i>Book Now
+                        </a>
+                    </li>-->
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Messages -->
+
+  {% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Page Content -->
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <!-- Footer -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row gy-5">
+
+        <!-- Brand Column -->
+        <div class="col-lg-4 col-md-6">
+          <h3 class="footer-logo">🍽️ SmartDine</h3>
+          <p class="footer-desc">
+            Experience fine dining at its best. Book your table and create
+            unforgettable memories with us.
+          </p>
+
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'tables' %}">Tables</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Contact</h5>
+          <p class="footer-contact">
+            📍 123 Fine Dining St <br>
+            📞 +1 (555) 123-4567 <br>
+            ✉ info@smartdine.com
+          </p>
+        </div>
+
+        <!-- Newsletter (Premium UI Touch) -->
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Stay Updated</h5>
+          <p class="footer-desc">Get latest offers & updates</p>
+
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="footer-bottom">
+        <p>© 2026 SmartDine. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- Bootstrap -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    setTimeout(() => {
+      document.querySelectorAll(".alert").forEach((a) => {
+        const alert = bootstrap.Alert.getOrCreateInstance(a);
+        alert.close();
+      });
+    }, 5000);
+  </script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

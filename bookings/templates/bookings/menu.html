@@ -1,0 +1,85 @@
+{% extends 'bookings/base.html' %}
+{% block title %}Menu - Smartdine{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Our Menu</h1>
+        <p>Crafted with passion, served with love</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Starters -->
+    <div class="text-center mb-5">
+        <p style="color: var(--primary); text-transform: uppercase; letter-spacing: 3px;">Starters</p>
+        <h2>Appetizers</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="row g-4 mb-5">
+        {% for item in "abc" %}
+        <div class="col-md-4">
+            <div class="card p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5>{% if forloop.counter == 1 %}Bruschetta al Pomodoro{% elif forloop.counter == 2 %}Foie Gras Terrine{% else %}Caesar Salad{% endif %}</h5>
+                        <p class="text-muted small">{% if forloop.counter == 1 %}Grilled bread with fresh tomatoes, basil, and extra virgin olive oil{% elif forloop.counter == 2 %}Served with brioche toast and fig chutney{% else %}Romaine lettuce, parmesan, croutons, classic Caesar dressing{% endif %}</p>
+                    </div>
+                    <span style="color: var(--primary); font-weight: 700; font-size: 1.1rem; white-space: nowrap; margin-left: 15px;">${% if forloop.counter == 1 %}12{% elif forloop.counter == 2 %}28{% else %}16{% endif %}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Mains -->
+    <div class="text-center mb-5">
+        <p style="color: var(--primary); text-transform: uppercase; letter-spacing: 3px;">Mains</p>
+        <h2>Main Courses</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="row g-4 mb-5">
+        {% for item in "abcd" %}
+        <div class="col-md-6">
+            <div class="card p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5>{% if forloop.counter == 1 %}Wagyu Beef Tenderloin{% elif forloop.counter == 2 %}Pan-Seared Sea Bass{% elif forloop.counter == 3 %}Truffle Risotto{% else %}Rack of Lamb{% endif %}</h5>
+                        <p class="text-muted small">{% if forloop.counter == 1 %}With red wine jus, roasted root vegetables{% elif forloop.counter == 2 %}Lemon beurre blanc, asparagus, capers{% elif forloop.counter == 3 %}Porcini mushrooms, parmesan, fresh truffle shavings{% else %}Herb crust, mint jelly, roasted potatoes{% endif %}</p>
+                    </div>
+                    <span style="color: var(--primary); font-weight: 700; font-size: 1.1rem; white-space: nowrap; margin-left: 15px;">${% if forloop.counter == 1 %}68{% elif forloop.counter == 2 %}52{% elif forloop.counter == 3 %}38{% else %}58{% endif %}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Desserts -->
+    <div class="text-center mb-5">
+        <p style="color: var(--primary); text-transform: uppercase; letter-spacing: 3px;">Desserts</p>
+        <h2>Sweet Endings</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="row g-4 mb-5">
+        {% for item in "abc" %}
+        <div class="col-md-4">
+            <div class="card p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5>{% if forloop.counter == 1 %}Chocolate Fondant{% elif forloop.counter == 2 %}Crème Brûlée{% else %}Seasonal Fruit Tart{% endif %}</h5>
+                        <p class="text-muted small">{% if forloop.counter == 1 %}Warm dark chocolate, vanilla ice cream{% elif forloop.counter == 2 %}Classic vanilla custard, caramelized sugar{% else %}Fresh seasonal fruits on almond cream{% endif %}</p>
+                    </div>
+                    <span style="color: var(--primary); font-weight: 700; font-size: 1.1rem; white-space: nowrap; margin-left: 15px;">${% if forloop.counter == 1 %}14{% elif forloop.counter == 2 %}12{% else %}13{% endif %}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center">
+        <a href="{% url 'book_table' %}" class="btn btn-gold btn-lg px-5">
+            <i class="fas fa-calendar-check me-2"></i>Reserve Your Table
+        </a>
+    </div>
+</div>
+{% endblock %}

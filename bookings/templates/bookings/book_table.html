@@ -1,0 +1,196 @@
+{% extends 'bookings/base.html' %}
+{% block title %}Book a Table - Smartdine{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Book a Table</h1>
+        <p>Reserve your spot for an unforgettable experience</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card p-4 p-md-5">
+
+                <h4 class="mb-4">
+                    <i class="fas fa-calendar-check me-2" style="color:var(--primary);"></i>
+                    Reservation Details
+                </h4>
+
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    {{ form.errors }}
+                </div>
+                {% endif %}
+
+                <form method="post" id="booking-form">
+                    {% csrf_token %}
+
+                    <div class="row g-4">
+
+                        <!-- RESTAURANT -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Select Restaurant *</label>
+
+                            <select name="restaurant" id="restaurant-select" class="form-control" required>
+                                <option value="">Select Restaurant</option>
+
+                                {% for restaurant in restaurants %}
+                                {% if restaurant.id|stringformat:"s" == selected_restaurant|stringformat:"s" %}
+                                <option value="{{ restaurant.id }}" selected>
+                                    {{ restaurant.name }}
+                                </option>
+                                {% else %}
+                                <option value="{{ restaurant.id }}">
+                                    {{ restaurant.name }}
+                                </option>
+                                {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+
+                        <!-- TABLE -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Select Table *</label>
+
+                            <select name="table" id="table-select" class="form-control" required>
+                                <option value="">Select Restaurant First</option>
+
+                                {% for table in tables %}
+                                {% if table.id|stringformat:"s" == selected_table|stringformat:"s" %}
+                                <option value="{{ table.id }}" selected>
+                                    Table {{ table.table_number }} ({{ table.capacity }} seats)
+                                </option>
+                                {% else %}
+                                <option value="{{ table.id }}">
+                                    Table {{ table.table_number }} ({{ table.capacity }} seats)
+                                </option>
+                                {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Date *</label>
+                            {{ form.date }}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Guests *</label>
+                            {{ form.number_of_guests }}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Start Time *</label>
+                            {{ form.time_slot_start }}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">End Time *</label>
+                            {{ form.time_slot_end }}
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Occasion</label>
+                            {{ form.occasion }}
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Special Requests</label>
+                            {{ form.special_requests }}
+                        </div>
+
+                        <!-- ✅ NEW PAYMENT OPTION -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Payment Option *</label>
+                            <select name="payment_method" id="payment-method" class="form-control" required>
+                                <option value="online">Pay Online</option>
+                                <option value="restaurant">Pay at Restaurant</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <button type="submit" id="submit-btn" class="btn btn-gold w-100 py-3 mt-4 fs-5">
+                        <i class="fas fa-credit-card me-2"></i>
+                        Proceed to Payment
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    const form = document.getElementById("booking-form");
+    const paymentSelect = document.getElementById("payment-method");
+    const submitBtn = document.getElementById("submit-btn");
+
+    // ✅ Change button text dynamically
+    paymentSelect.addEventListener("change", function () {
+        if (this.value === "restaurant") {
+            submitBtn.innerHTML = "Confirm Booking (Pay at Restaurant)";
+        } else {
+            submitBtn.innerHTML = '<i class="fas fa-credit-card me-2"></i>Proceed to Payment';
+        }
+    });
+
+    form.addEventListener("submit", async function (e) {
+
+        const paymentMethod = paymentSelect.value;
+
+        // ✅ If Pay at Restaurant → normal submit
+        if (paymentMethod === "restaurant") {
+            return;
+        }
+
+        // ✅ Online Payment Flow
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        const response = await fetch(window.location.href, {
+            method: "POST",
+            body: formData,
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        });
+
+        const data = await response.json();
+
+        var options = {
+            "key": data.key,
+            "amount": data.amount,
+            "currency": "INR",
+            "name": "SmartDine",
+
+            handler: function (response) {
+                let input = document.createElement("input");
+                input.type = "hidden";
+                input.name = "razorpay_payment_id";
+                input.value = response.razorpay_payment_id;
+                form.appendChild(input);
+
+                form.submit();
+            }
+        };
+
+        var rzp = new Razorpay(options);
+        rzp.open();
+    });
+</script>
+
+{% endblock %}

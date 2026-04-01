@@ -1,0 +1,36 @@
+<h3 class="text-center">Confirm Payment</h3>
+
+<div class="card p-4 text-center">
+
+    <h5>Table {{ table.table_number }}</h5>
+    <p>Price per hour: ₹{{ table.price_per_hour }}</p>
+
+    <h3 class="text-success">Total: ₹{{ total_price }}</h3>
+
+    <button id="pay-btn" class="btn btn-success w-100 mt-3">
+        Proceed to Pay
+    </button>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ total_price|floatformat:2 }}00",
+    "currency": "INR",
+    "name": "SmartDine",
+    "description": "Table Booking Payment",
+
+    "handler": function (){
+        window.location.href = "/payment-success/";
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById("pay-btn").onclick = function(){
+    rzp.open();
+}
+</script>

@@ -1,0 +1,174 @@
+{% extends 'bookings/base.html' %}
+{% block title %}Dashboard - Smartdine{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>My Dashboard</h1>
+        <p>Welcome back, {{ user.first_name|default:user.username }}!</p>
+    </div>
+</div>
+
+<div class="container  py-5">
+    <!-- Stats Row -->
+    <!-- <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card text-center p-4" style="border-top: 4px solid var(--primary);">
+                <div style="font-size:2rem;margin-bottom:8px;">📅</div>
+                <h3 style="color:var(--primary);">{{ upcoming_bookings|length }}</h3>
+                <p class="text-muted mb-0">Upcoming</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-4" style="border-top: 4px solid #28a745;">
+                <div style="font-size:2rem;margin-bottom:8px;">✅</div>
+                <h3 style="color:#28a745;">{{ confirmed_count }}</h3>
+                <p class="text-muted mb-0">Confirmed</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-4" style="border-top: 4px solid #17a2b8;">
+                <div style="font-size:2rem;margin-bottom:8px;">🍽️</div>
+                <h3 style="color:#17a2b8;">{{ completed_count }}</h3>
+                <p class="text-muted mb-0">Completed</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-4" style="border-top: 4px solid #6f42c1;">
+                <div style="font-size:2rem;margin-bottom:8px;">📊</div>
+                <h3 style="color:#6f42c1;">{{ total_bookings }}</h3>
+                <p class="text-muted mb-0">Total Bookings</p>
+            </div>
+        </div>
+    </div> -->
+
+    <div class=" row">
+        <!-- Upcoming Bookings -->
+        <div class="col-lg-8 mb-4 px-15">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4><i class="fas fa-calendar-alt me-2" style="color:var(--primary);"></i>Upcoming Bookings</h4>
+                <a href="{% url 'book_table' %}" class="btn btn-gold btn-sm">
+                    <i class="fas fa-plus me-1"></i>New Booking
+                </a>
+            </div>
+
+            {% if upcoming_bookings %}
+                {% for booking in upcoming_bookings %}
+                <div class="card mb-3 p-4" style="border-left:5px solid {% if booking.status == 'confirmed' %}#28a745{% else %}#FFC107{% endif %};">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+                                <h5 class="mb-0">{{ booking.table }}</h5>
+                                <span class="badge rounded-pill px-3 py-1
+                                    {% if booking.status == 'confirmed' %}bg-success
+                                    {% elif booking.status == 'pending' %}bg-warning text-dark
+                                    {% elif booking.status == 'cancelled' %}bg-danger
+                                    {% else %}bg-secondary{% endif %}">
+                                    {{ booking.get_status_display }}
+                                </span>
+                            </div>
+                            <p class="mb-1 text-muted">
+                                <i class="fas fa-calendar me-1" style="color:var(--primary);"></i>
+                                <strong>{{ booking.date|date:"l, F d, Y" }}</strong>
+                            </p>
+                            <p class="mb-1 text-muted">
+                                <i class="fas fa-clock me-1" style="color:var(--primary);"></i>
+                                {{ booking.time_slot_start|time:"g:i A" }} – {{ booking.time_slot_end|time:"g:i A" }}
+                                &nbsp;|&nbsp;
+                                <i class="fas fa-users me-1" style="color:var(--primary);"></i>
+                                {{ booking.number_of_guests }} guest{{ booking.number_of_guests|pluralize }}
+                            </p>
+                            {% if booking.occasion %}
+                            <p class="mb-1 text-muted">
+                                <i class="fas fa-star me-1" style="color:var(--primary);"></i>
+                                {{ booking.get_occasion_display }}
+                            </p>
+                            {% endif %}
+                            <p class="mb-0"><small class="text-muted">Ref: <strong>{{ booking.booking_reference }}</strong></small></p>
+                        </div>
+                        <div class="col-md-4 text-end mt-3 mt-md-0">
+                            {% if booking.total_amount > 0 %}
+                            <p class="fw-bold mb-2" style="color:var(--primary);font-size:1.2rem;">${{ booking.total_amount }}</p>
+                            {% endif %}
+                            <div class="d-flex gap-2 justify-content-end flex-wrap">
+                                <a href="{% url 'booking_detail' booking.pk %}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-eye me-1"></i>View
+                                </a> 
+                                <a href="{% url 'cancel_booking' booking.pk %}" class="btn btn-outline-danger btn-sm">
+                                    <i class="fas fa-times me-1"></i>Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-5" style="background:#f8f9fa;border-radius:16px;">
+                    <div style="font-size:3rem;margin-bottom:15px;">📅</div>
+                    <h5 class="text-muted">No upcoming bookings</h5>
+                    <p class="text-muted">Ready for an exceptional dining experience?</p>
+                    <a href="{% url 'book_table' %}" class="btn btn-gold">Book a Table</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Quick Actions -->
+            <div class="card p-4 mb-4">
+                <h5 class="mb-3"><i class="fas fa-bolt me-2" style="color:var(--primary);"></i>Quick Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'book_table' %}" class="btn btn-gold">
+                        <i class="fas fa-calendar-check me-2"></i>New Booking
+                    </a>
+                    <a href="{% url 'tables' %}" class="btn btn-outline-gold w-100">
+                        <i class="fas fa-chair me-2"></i>Browse Tables
+                    </a>
+                    <a href="{% url 'profile' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-user me-2"></i>Edit Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- Past Bookings -->
+            <h5 class="mb-3"><i class="fas fa-history me-2" style="color:var(--primary);"></i>Past Bookings</h5>
+            {% if past_bookings %}
+                {% for booking in past_bookings %}
+                <div class="card mb-2 p-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="mb-0 fw-bold small">{{ booking.table.table_number }} — {{ booking.date|date:"M d, Y" }}</p>
+                            <p class="mb-0 text-muted small">{{ booking.number_of_guests }} guest{{ booking.number_of_guests|pluralize }}</p>
+                            <p class="mb-0 text-muted small">{{ booking.booking_reference }}</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge rounded-pill
+                                {% if booking.status == 'completed' %}bg-secondary
+                                {% elif booking.status == 'cancelled' %}bg-danger
+                                {% else %}bg-secondary{% endif %} mb-1">
+                                {{ booking.get_status_display }}
+                            </span>
+                            {% if booking.status == 'completed' %}
+                                {% with has_review=booking.review %}
+                                {% if not has_review %}
+                                <br>
+                                <a href="{% url 'add_review' booking.pk %}"
+                                   class="btn btn-sm btn-outline-warning mt-1" style="font-size:0.7rem;">
+                                    ⭐ Review
+                                </a>
+                                {% endif %}
+                                {% endwith %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-3" style="background:#f8f9fa;border-radius:12px;">
+                    <p class="text-muted small mb-0">No past bookings yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

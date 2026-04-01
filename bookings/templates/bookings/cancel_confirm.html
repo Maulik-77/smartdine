@@ -1,0 +1,48 @@
+{% extends 'bookings/base.html' %}
+{% block title %}Cancel Booking - Smartdine{% endblock %}
+{% block content %}
+
+<div style="min-height: 70vh; display: flex; align-items: center; padding: 60px 0; background: linear-gradient(135deg, #1a1a2e, #16213e);">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card p-5 text-center">
+                    <div style="font-size: 3.5rem; margin-bottom: 16px;">❌</div>
+                    <h3 class="mb-2">Cancel Booking?</h3>
+                    <p class="text-muted mb-4">
+                        Are you sure you want to cancel booking
+                        <strong style="color: var(--primary);">{{ booking.booking_reference }}</strong>?
+                    </p>
+                    <div class="text-start mb-4 p-3" style="background: #f8f9fa; border-radius: 12px;">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Table</small>
+                                <strong>{{ booking.table.table_number }}</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Date</small>
+                                <strong>{{ booking.date|date:"M d, Y" }}</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Time</small>
+                                <strong>{{ booking.time_slot_start|time:"g:i A" }}</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Guests</small>
+                                <strong>{{ booking.number_of_guests }}</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex gap-3 justify-content-center">
+                            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary px-4 py-2">Keep Booking</a>
+                            <button type="submit" class="btn btn-danger px-4 py-2">Yes, Cancel It</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
